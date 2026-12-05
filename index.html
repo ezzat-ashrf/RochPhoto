@@ -1,72 +1,8 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <meta name="theme-color" content="#08001f">
-  <title>Vabysmo Commitment Wall</title>
-  <link rel="stylesheet" href="styles.css?v=20261020-4">
-</head>
-<body>
-  <section id="welcomeScreen" class="welcome-screen" aria-label="Welcome screen">
-    <div class="welcome-art">
-      <img src="commitment-welcome.png" alt="Vabysmo commitment wall welcome screen">
-      <button id="startButton" class="welcome-start" type="button" aria-label="Start"></button>
-    </div>
-  </section>
-
-  <main id="registrationPage" class="page-shell" aria-hidden="true">
-    <header class="brand-header" aria-label="Vabysmo and Roche">
-      <img src="brand-header.png" alt="Vabysmo and Roche">
-    </header>
-
-    <form id="registrationForm" novalidate>
-      <div class="photo-section">
-        <label class="photo-picker" for="photoInput">
-          <img id="photoPreview" alt="Your selected photo preview">
-          <span id="photoPrompt">
-            <b aria-hidden="true">+</b>
-            <strong>TAP TO ADD PHOTO</strong>
-          </span>
-        </label>
-        <input id="photoInput" type="file" accept="image/*" capture="user" required>
-      </div>
-
-      <div class="photo-copy">
-        <h1>ADD YOUR PHOTO</h1>
-        <p>Your photo will join the commitment wall</p>
-      </div>
-
-      <label class="message-field" for="messageInput">
-        <span>YOUR MESSAGE</span>
-        <textarea id="messageInput" maxlength="80" rows="2" placeholder="Write your commitment…" required></textarea>
-        <small><b id="messageCount">0</b>/80</small>
-      </label>
-
-      <p id="status" class="status" role="status" aria-live="polite"></p>
-      <button id="submitButton" type="submit">SEND PHOTO</button>
-    </form>
-  </main>
-
-  <main id="resultPage" class="result-page" aria-hidden="true" hidden>
-    <section class="result-shell">
-      <h1>YOUR PHOTO IS READY</h1>
-      <p>Scan the QR code to download your branded photo card.</p>
-      <div class="result-content">
-        <img id="resultCard" class="result-card" alt="Your completed Vabysmo photo card">
-        <div class="qr-panel">
-          <img id="resultQr" class="result-qr" alt="QR code for downloading your photo card">
-          <strong>SCAN TO DOWNLOAD</strong>
-        </div>
-      </div>
-      <button id="finishButton" type="button">FINISH</button>
-    </section>
-  </main>
-  <script src="brand-header-data.js?v=20261020-4"></script>
-  <script src="card-template-data.js?v=20261020-6"></script>
-  <script src="app.js?v=20261020-6"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Amgen Cycle Meeting 2027 Photobooth</title><link rel="stylesheet" href="styles.css"></head>
+<body><main class="app-shell">
+<section id="welcome" class="screen welcome-screen is-active"><img class="welcome-art" src="amgen-welcome.jpg" alt="Amgen. Together, we compete to lead."><button class="welcome-hit" type="button" data-next="capture">Start</button></section>
+<section id="capture" class="screen capture-screen"><img class="brand" src="amgen-logo.png" alt="Amgen"><label class="photo-ring" for="photoInput"><img id="preview" alt="Your selected photo"><span id="photoHint">Tap to choose a photo</span></label><input id="photoInput" type="file" accept="image/*" capture="user" required><button id="takePhoto" class="primary" type="button">TAKE A PHOTO</button><button id="continueButton" class="primary" type="button" disabled>CONTINUE</button><p id="captureStatus" role="status"></p></section>
+<section id="details" class="screen details-screen"><img class="brand" src="amgen-logo.png" alt="Amgen"><form id="photoForm"><label class="field name-field"><strong>NAME</strong><input id="name" maxlength="40" autocomplete="name" required></label><label class="field message-field"><strong>YOUR MESSAGE</strong><textarea id="message" maxlength="180" required></textarea><small><span id="count">0</span>/180</small></label><button id="submitButton" class="primary" type="submit">SUBMIT</button><p id="status" class="status" role="status" aria-live="polite"></p></form></section>
+<section id="success" class="screen success-screen"><div class="brand brand--white">AMGEN</div><h2>SEE YOUR PHOTO<br>ON THE LED SCREEN</h2><button class="primary primary--light" type="button" id="againButton">TAKE ANOTHER</button></section>
+</main><script src="app.js"></script></body></html>
