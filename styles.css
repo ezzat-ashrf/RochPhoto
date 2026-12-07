@@ -59,7 +59,26 @@ form{width:100%;display:grid;gap:16px}
   background: #0965c9;
 }
 .welcome-screen::after { content: none; }
-.welcome-art { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.welcome-art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center top;
+}
+@media (orientation: landscape), (max-aspect-ratio: 1/2) {
+  .welcome-screen.is-active::before {
+    content: "";
+    position: absolute;
+    inset: -32px;
+    background: #0965c9 url("amgen-welcome.jpg") center bottom / cover no-repeat;
+    filter: blur(24px) brightness(.65);
+  }
+  .welcome-art { object-fit: contain; object-position: center; }
+}
 .welcome-hit:focus-visible { outline: 3px solid white; outline-offset: -6px; }
 img.brand { width: 95px; height: 26px; object-fit: contain; }
 .capture-screen img.brand { mix-blend-mode: multiply; }
