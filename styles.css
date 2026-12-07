@@ -56,3 +56,13 @@ form{width:100%;display:grid;gap:16px}
 img.brand { width: 95px; height: 26px; object-fit: contain; }
 .capture-screen img.brand { mix-blend-mode: multiply; }
 .field:focus-within { outline: 2px solid #0066c7; }
+
+@media (min-width: 600px) {
+  .app-shell { width: 100%; }
+  .screen { min-height: 100dvh; padding-inline: clamp(30px, 7vw, 72px); }
+  .welcome-screen.is-active { padding: 0; }
+  .welcome-art { height: 100dvh; object-fit: fill; }
+  .capture-screen .primary, .success-screen .primary { max-width: 640px; }
+  .details-screen form { max-width: 760px; }
+  .photo-ring { width: min(65vw, 48dvh, 520px); }
+}
